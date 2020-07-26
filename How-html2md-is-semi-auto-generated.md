@@ -48,7 +48,7 @@ type Options struct {
 
 Then
 
-`xclip -o | sed '/ string/!d; s/^\t//; s/ string//; s/^/- /; 1s/^/Options:\n/' | tee /tmp/jkmd-Options.yaml
+`xclip -o | sed '/ string/!d; s/^\t//; s/ string//; s/^/- /; 1s/^/Options:\n/' | tee /tmp/jkmd-Options.yaml`
 
 Prepare `/tmp/jkmd-Options.tmpl` as:
 
