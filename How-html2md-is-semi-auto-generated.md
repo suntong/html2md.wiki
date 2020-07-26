@@ -1,4 +1,6 @@
 
+### Options handling
+
 Prepare `/tmp/html2md-Options.tmpl` as:
 
 ```
@@ -12,7 +14,7 @@ Then
 
 - do `easygen /tmp/html2md-Options.tmpl html2md_cli.yaml | xclip -i`
 - then paste the result into your editor
-- pick the following out from the results and paste into `.go` code
+- pick the following segment out from the results and paste it into the `.go` code
 
 ```go
 	if rootArgv.OptHeadingStyle != "" {
