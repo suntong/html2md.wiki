@@ -244,3 +244,12 @@ Then
 ```
 
 Then do adjustments (commenting out) as needed.
+
+## Conclusion
+
+- The `easygen` will make things _easier_ for you, but not _doing everything_ for you.
+- Think of it as a power tool --
+  * As a nail-gun, it can save you from hammering nails yourself, but you still need to hold, point, and trigger it yourself.
+  * As a polishing tool, you still need to provide & change the sand-pads yourself. 
+- I.e., it takes a way the pain of mechanical labor, and you as the human being need to finish the last mile, most often the logic part (e.g., where to put the nails, and when to change the sand-pads etc)
+
