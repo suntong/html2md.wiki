@@ -201,9 +201,9 @@ do `easygen /tmp/html2md-Options0.tmpl /tmp/jkmd-Options.yaml` will get the same
 Prepare `/tmp/html2md-Plugins.tmpl` as:
 
 ```
-{{range .Options}}{{if gt (.Name | len) 5}}
+{{range .Options}}{{if gt (.Name | len) 6}}
 	if rootArgv.{{.Name}} {
-		conv.Use(plugin.{{substr .Name 5}}())
+		conv.Use(plugin.{{substr .Name 6}}())
 	}{{end}}{{end}}
 ```
 
@@ -215,31 +215,32 @@ Then
 
 ```go
         if rootArgv.PluginConfluenceAttachments {
-                conv.Use(plugin.nConfluenceAttachments())
+                conv.Use(plugin.ConfluenceAttachments())
         }
         if rootArgv.PluginConfluenceCodeBlock {
-                conv.Use(plugin.nConfluenceCodeBlock())
+                conv.Use(plugin.ConfluenceCodeBlock())
         }
         if rootArgv.PluginFrontMatter {
-                conv.Use(plugin.nFrontMatter())
+                conv.Use(plugin.FrontMatter())
         }
         if rootArgv.PluginGitHubFlavored {
-                conv.Use(plugin.nGitHubFlavored())
+                conv.Use(plugin.GitHubFlavored())
         }
         if rootArgv.PluginStrikethrough {
-                conv.Use(plugin.nStrikethrough())
+                conv.Use(plugin.Strikethrough())
         }
         if rootArgv.PluginTable {
-                conv.Use(plugin.nTable())
+                conv.Use(plugin.Table())
         }
         if rootArgv.PluginTaskListItems {
-                conv.Use(plugin.nTaskListItems())
+                conv.Use(plugin.TaskListItems())
         }
         if rootArgv.PluginVimeoEmbed {
-                conv.Use(plugin.nVimeoEmbed())
+                conv.Use(plugin.VimeoEmbed())
         }
         if rootArgv.PluginYoutubeEmbed {
-                conv.Use(plugin.nYoutubeEmbed())
+                conv.Use(plugin.YoutubeEmbed())
         }
 ```
 
+Then do adjustments (commenting out) as needed.
