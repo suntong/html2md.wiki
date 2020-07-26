@@ -1,7 +1,7 @@
 
 ## CLI definition semi-auto generation
 
-### Options handling
+### Options definition semi-auto generation
 
 Copy from https://pkg.go.dev/github.com/JohannesKaufmann/html-to-markdown?tab=doc#Options, the part of:
 
@@ -113,6 +113,25 @@ will yield:
     Flag: "opt-link-reference-style"
     Usage: Option LinkReferenceStyle
 ```
+
+### Plugins definition semi-auto generation
+
+Just combine the results together from plain shell commands. E.g., 
+
+```sh
+$ ls $GOPATH/src/github.com/JohannesKaufmann/html-to-markdown/plugin/ | sed 's/.go$//; /_test$/d; s/_/-/g; s/^/plugin-/; s/-block$//; s/confluence-/conf-/; s/^/    Flag: "/; s/$/"/'
+    Flag: "plugin-conf-attachment"
+    Flag: "plugin-conf-code"
+    Flag: "plugin-frontmatter"
+    Flag: "plugin-gfm"
+    Flag: "plugin-strikethrough"
+    Flag: "plugin-table"
+    Flag: "plugin-task-list"
+    Flag: "plugin-vimeo"
+    Flag: "plugin-youtube"
+```
+
+Because it does not involve `easygen` so the details are omitted here.
 
 ## Code
 
