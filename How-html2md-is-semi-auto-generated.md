@@ -245,7 +245,7 @@ Then
 
 Then do adjustments (commenting out) as needed.
 
-## Conclusion
+## Take-away
 
 - The `easygen` is a _simple_ tool that will make things _easier_ for us, but not _doing everything_ for us.
 - Think of it as a power tool --
