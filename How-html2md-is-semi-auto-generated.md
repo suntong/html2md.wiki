@@ -162,3 +162,16 @@ Then
 		opt.LinkReferenceStyle = rootArgv.OptLinkReferenceStyle
 	}
 ```
+
+#### Case 2
+
+If you still have `/tmp/jkmd-Options.yaml` around, then prepare `/tmp/html2md-Options0.tmpl` as:
+
+```
+{{range .Options}}
+	if rootArgv.Opt{{.}} != "" {
+		opt.{{.}} = rootArgv.Opt{{.}}
+	}{{end}}
+```
+
+do `easygen /tmp/html2md-Options0.tmpl /tmp/jkmd-Options.yaml` will get the same result as above as well.
