@@ -194,3 +194,52 @@ If you still have `/tmp/jkmd-Options.yaml` around, then prepare `/tmp/html2md-Op
 ```
 
 do `easygen /tmp/html2md-Options0.tmpl /tmp/jkmd-Options.yaml` will get the same result as above as well.
+
+
+### Plugins handling
+
+Prepare `/tmp/html2md-Plugins.tmpl` as:
+
+```
+{{range .Options}}{{if gt (.Name | len) 5}}
+	if rootArgv.{{.Name}} {
+		conv.Use(plugin.{{substr .Name 5}}())
+	}{{end}}{{end}}
+```
+
+Then 
+
+- do `easygen /tmp/html2md-Plugins.tmpl html2md_cli.yaml | xclip -i`
+- then paste the result into your editor
+- pick the following segment out from the results and paste it into the `.go` code
+
+```go
+        if rootArgv.PluginConfluenceAttachments {
+                conv.Use(plugin.nConfluenceAttachments())
+        }
+        if rootArgv.PluginConfluenceCodeBlock {
+                conv.Use(plugin.nConfluenceCodeBlock())
+        }
+        if rootArgv.PluginFrontMatter {
+                conv.Use(plugin.nFrontMatter())
+        }
+        if rootArgv.PluginGitHubFlavored {
+                conv.Use(plugin.nGitHubFlavored())
+        }
+        if rootArgv.PluginStrikethrough {
+                conv.Use(plugin.nStrikethrough())
+        }
+        if rootArgv.PluginTable {
+                conv.Use(plugin.nTable())
+        }
+        if rootArgv.PluginTaskListItems {
+                conv.Use(plugin.nTaskListItems())
+        }
+        if rootArgv.PluginVimeoEmbed {
+                conv.Use(plugin.nVimeoEmbed())
+        }
+        if rootArgv.PluginYoutubeEmbed {
+                conv.Use(plugin.nYoutubeEmbed())
+        }
+```
+
