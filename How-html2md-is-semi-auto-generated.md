@@ -1,4 +1,121 @@
 
+## CLI definition semi-auto generation
+
+### Options handling
+
+Copy from https://pkg.go.dev/github.com/JohannesKaufmann/html-to-markdown?tab=doc#Options, the part of:
+
+```go
+type Options struct {
+	// "setext" or "atx"
+	// default: "atx"
+	HeadingStyle string
+
+	// Any Thematic break
+	// default: "* * *"
+	HorizontalRule string
+
+	// "-", "+", or "*"
+	// default: "-"
+	BulletListMarker string
+
+	// "indented" or "fenced"
+	// default: "indented"
+	CodeBlockStyle string
+
+	// ``` or ~~~
+	// default: ```
+	Fence string
+
+	// _ or *
+	// default: _
+	EmDelimiter string
+
+	// ** or __
+	// default: **
+	StrongDelimiter string
+
+	// inlined or referenced
+	// default: inlined
+	LinkStyle string
+
+	// full, collapsed, or shortcut
+	// default: full
+	LinkReferenceStyle string
+	// contains filtered or unexported fields
+}
+```
+
+Then
+
+`xclip -o | sed '/ string/!d; s/^\t//; s/ string//; s/^/- /; 1s/^/Options:\n/' | tee /tmp/jkmd-Options.yaml
+
+Prepare `/tmp/jkmd-Options.tmpl` as:
+
+```
+{{range .Options}}
+  - Name: Opt{{.}}
+    Type: "string"
+    Flag: "{{clc2ss . | css2lk}}"
+    Usage: Option {{.}}
+{{end}}
+```
+
+Run 
+
+`easygen /tmp/jkmd-Options`
+
+will yield:
+
+```yaml
+  - Name: OptHeadingStyle
+    Type: "string"
+    Flag: "heading-style"
+    Usage: Option HeadingStyle
+
+  - Name: OptHorizontalRule
+    Type: "string"
+    Flag: "horizontal-rule"
+    Usage: Option HorizontalRule
+
+  - Name: OptBulletListMarker
+    Type: "string"
+    Flag: "bullet-list-marker"
+    Usage: Option BulletListMarker
+
+  - Name: OptCodeBlockStyle
+    Type: "string"
+    Flag: "code-block-style"
+    Usage: Option CodeBlockStyle
+
+  - Name: OptFence
+    Type: "string"
+    Flag: "fence"
+    Usage: Option Fence
+
+  - Name: OptEmDelimiter
+    Type: "string"
+    Flag: "em-delimiter"
+    Usage: Option EmDelimiter
+
+  - Name: OptStrongDelimiter
+    Type: "string"
+    Flag: "strong-delimiter"
+    Usage: Option StrongDelimiter
+
+  - Name: OptLinkStyle
+    Type: "string"
+    Flag: "link-style"
+    Usage: Option LinkStyle
+
+  - Name: OptLinkReferenceStyle
+    Type: "string"
+    Flag: "link-reference-style"
+    Usage: Option LinkReferenceStyle
+```
+
+## Code
+
 ### Options handling
 
 Prepare `/tmp/html2md-Options.tmpl` as:
