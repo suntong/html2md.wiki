@@ -247,9 +247,9 @@ Then do adjustments (commenting out) as needed.
 
 ## Conclusion
 
-- The `easygen` is a _simple_ tool that will make things _easier_ for you, but not _doing everything_ for you.
+- The `easygen` is a _simple_ tool that will make things _easier_ for us, but not _doing everything_ for us.
 - Think of it as a power tool --
-  * As a nail-gun, it can save you from hammering nails yourself, but you still need to hold, point, and trigger it yourself.
-  * As a polishing tool, you still need to provide & change the sand-pads yourself. 
-- I.e., it takes a way the pain of mechanical labor, and you as the human being need to finish the last mile, most often the logic part (e.g., where to put the nails, and when to change the sand-pads etc)
+  * As a nail-gun, it can save us from hammering nails ourselves, but we still need to hold, point, and trigger it ourselves.
+  * As a polishing tool, it still need us to provide & change the sand-pads ourselves. 
+- I.e., it takes a way the pain of mechanical labor, and we as the human being need to finish the last mile, most often the logic part (e.g., _where to put down the nails_, and _when to change the sand-pads_ etc)
 
