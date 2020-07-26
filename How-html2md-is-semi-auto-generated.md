@@ -56,7 +56,7 @@ Prepare `/tmp/jkmd-Options.tmpl` as:
 {{range .Options}}
   - Name: Opt{{.}}
     Type: "string"
-    Flag: "{{clc2ss . | css2lk}}"
+    Flag: "opt-{{clc2ss . | css2lk}}"
     Usage: Option {{.}}
 {{end}}
 ```
@@ -70,47 +70,47 @@ will yield:
 ```yaml
   - Name: OptHeadingStyle
     Type: "string"
-    Flag: "heading-style"
+    Flag: "opt-heading-style"
     Usage: Option HeadingStyle
 
   - Name: OptHorizontalRule
     Type: "string"
-    Flag: "horizontal-rule"
+    Flag: "opt-horizontal-rule"
     Usage: Option HorizontalRule
 
   - Name: OptBulletListMarker
     Type: "string"
-    Flag: "bullet-list-marker"
+    Flag: "opt-bullet-list-marker"
     Usage: Option BulletListMarker
 
   - Name: OptCodeBlockStyle
     Type: "string"
-    Flag: "code-block-style"
+    Flag: "opt-code-block-style"
     Usage: Option CodeBlockStyle
 
   - Name: OptFence
     Type: "string"
-    Flag: "fence"
+    Flag: "opt-fence"
     Usage: Option Fence
 
   - Name: OptEmDelimiter
     Type: "string"
-    Flag: "em-delimiter"
+    Flag: "opt-em-delimiter"
     Usage: Option EmDelimiter
 
   - Name: OptStrongDelimiter
     Type: "string"
-    Flag: "strong-delimiter"
+    Flag: "opt-strong-delimiter"
     Usage: Option StrongDelimiter
 
   - Name: OptLinkStyle
     Type: "string"
-    Flag: "link-style"
+    Flag: "opt-link-style"
     Usage: Option LinkStyle
 
   - Name: OptLinkReferenceStyle
     Type: "string"
-    Flag: "link-reference-style"
+    Flag: "opt-link-reference-style"
     Usage: Option LinkReferenceStyle
 ```
 
