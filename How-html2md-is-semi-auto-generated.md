@@ -116,6 +116,8 @@ will yield:
 
 ### Plugins definition semi-auto generation
 
+#### Version 1
+
 Just combine the results together from plain shell commands. E.g., 
 
 ```sh
@@ -132,6 +134,90 @@ $ ls $GOPATH/src/github.com/JohannesKaufmann/html-to-markdown/plugin/ | sed 's/.
 ```
 
 Because it does not involve `easygen` so the details are omitted here.
+
+#### Version 2
+
+**UPDATE**
+
+After html-to-markdown has a new plugin which is embedded in the same `table.go` file, I'm taking a new approach:
+
+First, prepare `/tmp/jkmd-Plugins.tmpl` as:
+
+```
+{{range .Plugins}}
+  - Name: Plugin{{.}}
+    Type: bool
+    Flag: "plugin-{{clc2ss . | css2lk}}"
+    Usage: Plugin {{.}}
+{{end}}
+```
+
+Then
+
+```
+$ grep '^func.* md.Plugin ' $GOPATH/src/github.com/JohannesKaufmann/html-to-markdown/plugin/* -h | sed 's/^func/ -/; s/(.*$//; 1s/^/Plugins:\n/;' | tee /tmp/jkmd-Plugins.yaml
+Plugins:
+ - ConfluenceAttachments
+ - ConfluenceCodeBlock
+ - EXPERIMENTALFrontMatter
+ - GitHubFlavored
+ - Strikethrough
+ - TableCompat
+ - Table
+ - TaskListItems
+ - EXPERIMENTALVimeoEmbed
+```
+
+Then do `easygen /tmp/jkmd-Plugins` which produces:
+
+```yaml
+  - Name: PluginConfluenceAttachments
+    Type: bool
+    Flag: "plugin-confluence-attachments"
+    Usage: Plugin ConfluenceAttachments
+
+  - Name: PluginConfluenceCodeBlock
+    Type: bool
+    Flag: "plugin-confluence-code-block"
+    Usage: Plugin ConfluenceCodeBlock
+
+  - Name: PluginEXPERIMENTALFrontMatter
+    Type: bool
+    Flag: "plugin-experimental-front-matter"
+    Usage: Plugin EXPERIMENTALFrontMatter
+
+  - Name: PluginGitHubFlavored
+    Type: bool
+    Flag: "plugin-git-hub-flavored"
+    Usage: Plugin GitHubFlavored
+
+  - Name: PluginStrikethrough
+    Type: bool
+    Flag: "plugin-strikethrough"
+    Usage: Plugin Strikethrough
+
+  - Name: PluginTableCompat
+    Type: bool
+    Flag: "plugin-table-compat"
+    Usage: Plugin TableCompat
+
+  - Name: PluginTable
+    Type: bool
+    Flag: "plugin-table"
+    Usage: Plugin Table
+
+  - Name: PluginTaskListItems
+    Type: bool
+    Flag: "plugin-task-list-items"
+    Usage: Plugin TaskListItems
+
+  - Name: PluginEXPERIMENTALVimeoEmbed
+    Type: bool
+    Flag: "plugin-experimental-vimeo-embed"
+    Usage: Plugin EXPERIMENTALVimeoEmbed
+```
+
+Then do further minor changes either by further scripting or tweaking manually, the details are omitted.
 
 ## Code
 
