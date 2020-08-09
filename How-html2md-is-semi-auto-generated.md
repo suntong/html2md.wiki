@@ -139,7 +139,7 @@ Because it does not involve `easygen` so the details are omitted here.
 
 **UPDATE**
 
-After html-to-markdown has a new plugin which is embedded in the same `table.go` file, I'm taking a new approach:
+After `html-to-markdown` has a new plugin which is embedded in the same `table.go` file, I'm taking a new approach:
 
 First, prepare `/tmp/jkmd-Plugins.tmpl` as:
 
