@@ -284,7 +284,7 @@ do `easygen /tmp/html2md-Options0.tmpl /tmp/jkmd-Options.yaml` will get the same
 
 ### Plugins handling
 
-Prepare `/tmp/html2md-Plugins.tmpl` as:
+Prepare `/tmp/html2md-Plugins-cli.tmpl` as:
 
 ```
 {{range .Options}}{{if gt (.Name | len) 6}}
@@ -295,7 +295,7 @@ Prepare `/tmp/html2md-Plugins.tmpl` as:
 
 Then 
 
-- do `easygen /tmp/html2md-Plugins.tmpl html2md_cli.yaml | xclip -i`
+- do `easygen /tmp/html2md-Plugins-cli.tmpl html2md_cli.yaml | xclip -i`
 - then paste the result into your editor
 - pick the following segment out from the results and paste it into the `.go` code
 
