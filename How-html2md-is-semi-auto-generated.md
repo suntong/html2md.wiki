@@ -48,7 +48,22 @@ type Options struct {
 
 Then
 
-`xclip -o | sed '/ string/!d; s/^\t//; s/ string//; s/^/- /; 1s/^/Options:\n/' | tee /tmp/jkmd-Options.yaml`
+`xclip -o | sed '/ string/!d;' | sed 's/^\t//; s/ string//; s/^/ - /; 1s/^/Options:\n/' | tee /tmp/jkmd-Options.yaml`
+
+will get:
+
+```yaml
+Options:
+ - HeadingStyle
+ - HorizontalRule
+ - BulletListMarker
+ - CodeBlockStyle
+ - Fence
+ - EmDelimiter
+ - StrongDelimiter
+ - LinkStyle
+ - LinkReferenceStyle
+```
 
 Prepare `/tmp/jkmd-Options.tmpl` as:
 
